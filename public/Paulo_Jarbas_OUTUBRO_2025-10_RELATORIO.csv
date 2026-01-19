@@ -1,0 +1,45 @@
+﻿Unidade;Mes_ref;Profissional;Grupo;Subgrupo;Item;Valor;Unidade_valor;Avaliacao;Observacao
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Dados Gerais;;Total de atendimentos identificados (PEC);67;unid;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Dados Gerais;;Gestantes atendidas;2;unid;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Dados Gerais;;Pacientes com necessidades especiais;0;unid;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Dados Gerais;;Turnos de atendimento - manhã;40;turnos;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Dados Gerais;;Turnos de atendimento - tarde;27;turnos;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Dados Gerais;;Local de atendimento - UBS;100;%;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Dados Gerais;;População adscrita (PEC);5007;pessoas;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B1;Primeiras consultas;19;unid;Abaixo da meta;Meta mínima: 2% (~100 consultas/mês)
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B1;População adscrita;5007;pessoas;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B1;Meta mínima;2.0;%;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B1;Meta mínima (consultas/mês);100;consultas;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B1;Resultado;0.38;%;Abaixo da meta;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B2;Tratamentos concluídos;29;unid;Meta superada;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B2;Primeiras consultas;19;unid;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B2;Resultado;152.6;%;Atingiu;Percentual = tratamentos concluídos / primeiras consultas
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B3;Exodontias - permanentes;11;unid;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B3;Exodontias - decíduos;5;unid;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B3;Exodontias - total;16;unid;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B3;Preventivos - total;53;procedimentos;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B3;Curativos - total;80;procedimentos;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B3;Total (preventivos+curativos+exodontias);149;procedimentos;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B3;Meta ideal;5.0;%;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B3;Resultado (taxa de exodontia);10.7;%;Acima do ideal;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B4;Ações coletivas registradas;0;unid;Sem registros;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B4;População escolar estimada (6 a 12 anos);450;crianças;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B4;Meta mínima;10.0;%;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B4;Resultado;0.0;%;Ausente;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B5;Preventivos;53;procedimentos;Meta atingida;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B5;Total de procedimentos individuais;149;procedimentos;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B5;Meta mínima;20.0;%;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B5;Resultado;35.6;%;Atingiu;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B6;ART (0307010104 – restauração com ionômero);9;procedimentos;Meta superada;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B6;Total de restaurações;37;procedimentos;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B6;Meta mínima;10.0;%;;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Indicadores;B6;Resultado;24.3;%;Atingiu;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Resumo Indicadores;B1;Primeira consulta programada;0.38;%;Abaixo;Meta: >= 2%
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Resumo Indicadores;B2;Tratamento concluído;152.6;%;Atingiu;Meta: >= 100%
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Resumo Indicadores;B3;Taxa de exodontia;10.7;%;Alta;Meta: <= 5%
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Resumo Indicadores;B4;Escovação supervisionada;0.0;%;Ausente;Meta: >= 10%
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Resumo Indicadores;B5;Procedimentos preventivos;35.6;%;Atingiu;Meta: >= 20%
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Resumo Indicadores;B6;Tratamento restaurador atraumático;24.3;%;Atingiu;Meta: >= 10%
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Análise Geral;;Eficiência média global (B1–B6);74;%;Desempenho bom;
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Análise Geral;;Pontos fortes;;;;"Alta resolutividade clínica; elevado número de procedimentos preventivos; uso consolidado do ART"
+ESF Dr. Paulo Jarbas da Silva;2025-10;Dra. Luana Caina Galhardo;Análise Geral;;Pontos críticos;;;;Falta de ações coletivas (B4) e baixa captação de novos pacientes (B1)
