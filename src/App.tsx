@@ -1,13 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { ReactNode } from 'react';
 import {
   PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LabelList,
 } from 'recharts';
-import { FileText, Users, Calendar, LayoutDashboard, Clock, User, Info } from 'lucide-react';
+import { FileText, Calendar, LayoutDashboard, Clock, User, Info } from 'lucide-react';
 
 import logoCunha from './assets/logo_cunha.png';
 
-// 1. EXPLICAÇÕES DOS INDICADORES
 const DESCRICOES: Record<string, string> = {
   B1: "Ações coletivas de escovação dental supervisionada.",
   B2: "Proporção de procedimentos preventivos realizados.",
@@ -18,11 +16,6 @@ const DESCRICOES: Record<string, string> = {
   Turno: "Distribuição da produção entre os períodos da manhã e tarde."
 };
 
-type Dado = {
-  unidade: string; mes: string; profissional: string; categoria: string; item: string; valor: number;
-};
-
-// 2. COMPONENTE DE TÍTULO COM TOOLTIP
 function TituloInfo({ titulo, texto }: { titulo: string; texto: string }) {
   const [show, setShow] = useState(false);
   return (
@@ -46,49 +39,50 @@ function TituloInfo({ titulo, texto }: { titulo: string; texto: string }) {
 
 const CORES = ['#3498db', '#e67e22', '#2ecc71', '#f1c40f', '#e74c3c', '#9b59b6'];
 
-function normalizeHeader(h: string) {
-  const base = h.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
-  const map: Record<string, string> = { unidade: 'unidade', mes: 'mes_ref', profissional: 'profissional', valor: 'valor', quantidade: 'valor' };
-  return map[base] ?? base;
-}
-
-function parseCsv(text: string): Record<string, string>[] {
-  const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean);
-  if (lines.length < 2) return [];
-  const headers = lines[0].split(';').map(normalizeHeader);
-  return lines.slice(1).map(line => {
-    const cols = line.split(';');
-    const row: Record<string, string> = {};
-    headers.forEach((h, i) => { row[h] = (cols[i] ?? '').trim(); });
-    return row;
-  });
-}
-
 export default function App() {
   const [unidade, setUnidade] = useState('');
   const [mes, setMes] = useState('');
-  const [dados, setDados] = useState<Dado[]>([]);
+  const [dados, setDados] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function init() {
       try {
-        const idx = await (await fetch('/index.json')).json();
+        const idxResp = await fetch('/index.json');
+        const idx = await idxResp.json();
         const texts = await Promise.all(idx.map(async (p: string) => (await fetch(p)).text()));
-        const rows = texts.flatMap(t => parseCsv(t));
-        const normalized = rows.map(r => {
-          let cat = r.categoria || '';
-          let it = r.item || '';
-          const b = it.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-          if (b.includes('manha')) { cat = 'Turno'; it = 'Manhã'; }
-          else if (b.includes('tarde')) { cat = 'Turno'; it = 'Tarde'; }
-          else if (it.toLowerCase().includes('total')) { cat = 'Resumo'; it = 'Total Atendimentos'; }
-          else if (cat.toLowerCase().includes('procedimento')) { cat = 'Procedimento'; }
-          else if (cat.toLowerCase().includes('sexo')) { cat = 'Sexo'; }
-          return { unidade: r.unidade, mes: r.mes_ref, profissional: r.profissional || '', categoria: cat, item: it, valor: Number((r.valor || '0').replace(',', '.')) || 0 };
+        
+        const allRows: any[] = [];
+        texts.forEach(text => {
+          const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean);
+          if (lines.length < 2) return;
+          const headers = lines[0].split(';').map(h => h.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_'));
+          
+          lines.slice(1).forEach(line => {
+            const cols = line.split(';');
+            const r: any = {};
+            headers.forEach((h, i) => { r[h] = (cols[i] ?? '').trim(); });
+            
+            let cat = r.categoria || '';
+            let it = r.item || '';
+            const b = it.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            if (b.includes('manha')) { cat = 'Turno'; it = 'Manhã'; }
+            else if (b.includes('tarde')) { cat = 'Turno'; it = 'Tarde'; }
+            else if (it.toLowerCase().includes('total')) { cat = 'Resumo'; it = 'Total Atendimentos'; }
+            
+            allRows.push({
+              unidade: r.unidade || 'N/A',
+              mes: r.mes_ref || r.mes || '',
+              profissional: r.profissional || '',
+              categoria: cat,
+              item: it,
+              valor: Number((r.valor || '0').replace(',', '.')) || 0
+            });
+          });
         });
-        setDados(normalized);
-        if (normalized.length) { setUnidade(normalized[0].unidade); setMes(normalized[0].mes); }
+        
+        setDados(allRows);
+        if (allRows.length) { setUnidade(allRows[0].unidade); setMes(allRows[0].mes); }
       } catch (e) { console.error(e); } finally { setLoading(false); }
     }
     init();
@@ -113,14 +107,14 @@ export default function App() {
       B1: ['escova', 'acao coletiva'], B2: ['profilax', 'fluor', 'selante'], B3: ['exodont', 'extrac'],
       B4: ['primeira consulta'], B5: ['art ', 'atraum'], B6: ['tratamento conclu', 'alta']
     };
-    filtered.filter(d => d.categoria === 'Procedimento').forEach(p => {
-      const match = map[key].some(term => p.item.toLowerCase().includes(term));
+    filtered.forEach(p => {
+      const match = map[key]?.some(term => p.item.toLowerCase().includes(term));
       if (match) res[p.item] = (res[p.item] || 0) + p.valor;
     });
     return Object.keys(res).map(k => ({ name: k, value: res[k] })).sort((a,b) => b.value - a.value);
   };
 
-  if (loading) return <div style={{ padding: 50, textAlign: 'center' }}>Carregando...</div>;
+  if (loading) return <div style={{ padding: 50, textAlign: 'center' }}>Carregando Painel...</div>;
 
   const total = filtered.find(d => d.item === 'Total Atendimentos')?.valor || 0;
 
@@ -178,7 +172,7 @@ export default function App() {
   );
 }
 
-function CardResumo({ icone, titulo, valor, cor }: { icone: ReactNode, titulo: string, valor: string | number, cor: string }) {
+function CardResumo({ icone, titulo, valor, cor }: { icone: any, titulo: string, valor: string | number, cor: string }) {
   return (
     <div style={{ backgroundColor: 'white', padding: '20px', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '15px', borderLeft: `5px solid ${cor}`, boxShadow: '0 2px 4px rgba(0,0,0,0.05)' }}>
       <div style={{ color: cor }}>{icone}</div>
